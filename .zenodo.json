@@ -1,0 +1,27 @@
+{
+  "title": "Prevalent Power Savings in the Weyl Remainder on Closed Negatively Curved Manifolds",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-29",
+  "version": "1.0.0",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "<p>On a closed manifold of dimension d ≥ 2 with strictly negative sectional curvature, we estimate the sharp counting function of the square root of the nonnegative Laplacian. For every sufficiently large finite integer k, outside a Haar-null exceptional set in the space of C<sup>k</sup> tensors, the Weyl remainder is O<sub>g</sub>(u<sup>d−1−δ</sup>) for some metric-dependent δ &gt; 0 at all real frequencies u ≥ 2. For each prescribed H ≥ 1 with log H(u) = o(log u), a prevalent set of smooth negatively curved metrics satisfies the bound O<sub>g,H</sub>(u<sup>d−1</sup>/H(u)). The smooth perturbation law and exceptional set may depend on H.</p><p>For every fixed smooth negatively curved metric we give a unit-band wave trace formula through time Λ<sup>τ</sup> for some τ &gt; 0, with absolute error O(Λ<sup>−10</sup>). A power saving at that metric is equivalent to a signed estimate on pairs of geodesic loops with separated projected images. The universal validity of this estimate remains open. The proof uses a growing number of Hadamard transport coefficients, a weighted count of repeated geodesic segments and localized metric variations.</p>",
+  "keywords": [
+    "Weyl law",
+    "spectral remainder",
+    "negative sectional curvature",
+    "prevalence",
+    "wave trace",
+    "Hadamard parametrix"
+  ]
+}
