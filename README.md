@@ -1,47 +1,54 @@
 # Prevalent Power Savings in the Weyl Remainder on Closed Negatively Curved Manifolds
 
 **Qian Peng and Peiwei Wu**  
-December 29, 2026 · [Manuscript](main.pdf) · [LaTeX source](main.tex) · [Companion calculations](verify.py)
+December 29, 2026 · [Paper](main.pdf) · [LaTeX source](main.tex) · [Companion calculations](verify.py) · [Zenodo archive for all releases](https://doi.org/10.5281/zenodo.25726365)
 
-Qian Peng is the corresponding author ([qianpeng@student.unimelb.edu.au](mailto:qianpeng@student.unimelb.edu.au)).
+Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au).
 
-## Results
+## Sharp counts
 
-On a closed manifold of dimension $d\ge 2$ we count the frequencies of $\sqrt{-\Delta_g}$ with multiplicity, including zero and the full jump at the cutoff. The remainder is
+Let $M$ be a closed manifold of dimension $d\ge 2$ and $g$ a metric of strictly negative sectional curvature. We count the frequencies of $\sqrt{-\Delta_g}$ with multiplicity, including zero and the full jump at the cutoff. The remainder is
 
 $$
 R_g(u)=\#\{l:\mu_l(g)\le u\}-(2\pi)^{-d}\omega_d\,\mathrm{vol}_g(M)\,u^d.
 $$
 
-All three theorems concern strictly negative sectional curvature.
-
-| Result | Metric quantifier | Conclusion |
+| Result | Quantifiers | Conclusion |
 | --- | --- | --- |
-| Theorem 1 | Each sufficiently large finite integer $k$, prevalent in $C^k$ | $R_g(u)=O_g(u^{d-1-\delta_g})$ for some $\delta_g>0$, uniformly for every real $u\ge2$. |
+| Theorems 1 and F | Every finite integer $k\ge k_0(d)$, prevalent in $C^k$ | $R_g(u)=O_g(u^{d-1-\delta_k})$ for every real $u\ge2$ with $\delta_k=10^{-18}/k$. The exponent is independent of the metric and its curvature pinching. |
 | Theorem 2 | For each prescribed $H\ge1$ with $\log H(u)=o(\log u)$, prevalent in $C^\infty$ | $R_g(u)=O_{g,H}(u^{d-1}/H(u))$ for every sufficiently large real $u$. The law and exceptional set can depend on $H$. |
-| Theorem 3 | Every fixed smooth metric | A unit-band wave trace formula with absolute error $O_g(\Lambda^{-10})$ through $T=\Lambda^\tau$ for small positive $\tau$, including one frequency derivative. A power saving is equivalent to the signed ring-pair bound (1.8). |
+| Theorem 3 | Every prescribed smooth metric | The unit-band trace formula (1.7) has absolute error $O_g(\Lambda^{-10})$ up to time $T=\Lambda^\tau$ for small positive $\tau$, also after one frequency derivative. A power saving with some positive exponent is equivalent to the one-sided signed bound (1.8) for separated loop pairs. |
 
-Prevalence means that a compactly supported random tensor $F$ witnesses a Borel exceptional set $E$. For each fixed tensor $g_0$ and each fixed $c>0$, the probability that $g_0+cF$ belongs to $E$ is zero. A single draw works across the frequency bands. The resulting estimates give no conclusion at the center of a probe. Theorem 2 chooses $H$ first. A simultaneous assertion for every subpolynomial $H$ at one metric would imply a power saving there.
+A compactly supported random tensor $F$ witnesses a Borel exceptional set $E$. For each fixed tensor $g_0$ and $c>0$, the probability that $g_0+cF$ belongs to $E$ is zero. One draw works across the frequency bands. The constant and first good band in Theorem F may depend on the geometry. The threshold $k_0(d)$ is existential.
 
-The earlier [Prevalent Super-Logarithmic Weyl Remainder Bounds in Negative Curvature](https://doi.org/10.5281/zenodo.25722528) obtained the gain $\exp((\log u)^{1/4})$. The present proof develops the required estimates independently. Its smooth result allows, for example, $H(u)=u^{1/\log\log\log u}$ for large $u$.
+## Relation to earlier work
 
-## Reading the proof
+[Full Ruelle entropy and prevalent quantum unique ergodicity in negative curvature](https://doi.org/10.5281/zenodo.25721601) used localized length variation and comparison of two trajectories. [Prevalent Super-Logarithmic Weyl Remainder Bounds in Negative Curvature](https://doi.org/10.5281/zenodo.25722528) developed four-ray matching, deletion of repeated intervals, conditioning on a row of perturbations, the fourth moment and jump recovery. Its stated smooth gain is $\exp((\log u)^{1/4})$. Section 1.3 explains how changing scales in that proof gives Theorem 2.
 
-- Section 2 passes from time norms to the sharp count, including eigenvalue jumps.
-- Sections 3 and 4 use analytic approximations on each band and a growing number of transport terms to control the wave equation error before averaging. Polynomial time refers to the propagation horizon. The geometric sum may have exponentially many terms.
-- Sections 5 and 6 bound the weight of nearly coincident images and isolate the signed integral over the other loop pairs. The two base points vary independently. Proving (1.8) for every prescribed smooth metric remains open.
-- Section 7 averages the fourth moment of a diagonal kernel and constructs one perturbation law for all bands. Section 8 shows why taking absolute values after averaging individual quadruples can still give an exponentially large bound.
+Sections 3–4 retain a growing number of transport terms to control the total wave equation error before averaging. Section 5 measures both propagation and weight decay by transverse expansion, which gives a uniform exponent in Section 7. Section 6 keeps the two base points independent in the signed pair criterion. Polynomial time describes the propagation horizon. The sum can contain exponentially many terms.
 
-## Reproduction and scope
+## Limits of termwise averaging
 
-Run these commands from the directory containing the manuscript.
+- **Theorem O, Section 9.** For $T=\Lambda^\tau$ and any fixed accuracy exponent $A>0$, an exponentially weighted collection of based loops in a narrow reference ring has pairwise length differences at most $\Lambda^{-A}$ throughout a compact smooth family of fixed size. The collection may change with the band and accuracy. Proposition 9 gives a time-integrated exponential lower bound when the modulus is taken after averaging each separated quadruple, even as the rings move.
+- **Theorem J, Section 10.** At inverse-power resolution the phase Jacobian has subpolynomial effective rank for bounded smooth directions and rank $O((\log\Lambda)^d)$ for directions uniformly bounded on a fixed complex tube. These bounds hold for polynomial-sized matrices and for the full list of distinct labels with the natural row weights. Selected unweighted loops in a single ring exhibit large submatrices. The analytic lower and upper powers of the logarithm differ.
+
+Different classes of loops can still cancel. A power saving for prevalent smooth metrics and a proof of (1.8) for every prescribed smooth metric remain open.
+
+## Reproduction
+
+Run from the directory containing the paper.
 
 ~~~sh
 tectonic main.tex
-OMP_NUM_THREADS=1 python3 -I -B verify.py
+python3 -I -B -W error verify.py
 ~~~
 
-The program uses only the Python standard library. Its five groups check a two-dimensional Schur elimination identity and flat recurrence, radial transport algebra including the hyperbolic three-space example, repeated integration by parts through order 24 and its coefficient growth inequality, rational exponent margins, and a two-mass cancellation identity. It raises an exception on failure.
+The script uses the Python standard library. It raises an exception on failure. Eleven groups of exact calculations cover the following steps.
 
-The analytic continuation of the endpoint problem, the growing-order wave estimates, the geometric incidence bound and the almost-sure conclusions are mathematical arguments in the manuscript. The program does not evaluate geodesic sums or certify the theorems.
+| Sections | Finite checks |
+| --- | --- |
+| 2–4 | A two-dimensional Schur step, flat recurrence, radial identities, hyperbolic three-space example and forcing exponents |
+| 5–7 | Incidence and time-scale inequalities, directed target choices through six sources, signed-pair arithmetic, integration by parts through order 24, coefficient growth and probability margins |
+| 8–10 | Taylor record bounds, shell inclusion, a quadratic neighbor recursion, capped divided differences, stopping and pruning with finite budgets, product counts, a degree-eight Gaussian moment model, determinant selection, rank exponents and two-mass cancellation |
 
+The script does not compute spectra or geodesic sums. The complex continuation, wave estimates, geometric counting, asymptotic approximation and prevalence statements rely on the proofs in the paper.

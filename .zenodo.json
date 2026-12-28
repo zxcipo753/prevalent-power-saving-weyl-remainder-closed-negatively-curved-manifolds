@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-29",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "language": "eng",
   "creators": [
     {
@@ -15,13 +15,15 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "<p>On a closed manifold of dimension d ≥ 2 with strictly negative sectional curvature, we estimate the sharp counting function of the square root of the nonnegative Laplacian. For every sufficiently large finite integer k, outside a Haar-null exceptional set in the space of C<sup>k</sup> tensors, the Weyl remainder is O<sub>g</sub>(u<sup>d−1−δ</sup>) for some metric-dependent δ &gt; 0 at all real frequencies u ≥ 2. For each prescribed H ≥ 1 with log H(u) = o(log u), a prevalent set of smooth negatively curved metrics satisfies the bound O<sub>g,H</sub>(u<sup>d−1</sup>/H(u)). The smooth perturbation law and exceptional set may depend on H.</p><p>For every fixed smooth negatively curved metric we give a unit-band wave trace formula through time Λ<sup>τ</sup> for some τ &gt; 0, with absolute error O(Λ<sup>−10</sup>). A power saving at that metric is equivalent to a signed estimate on pairs of geodesic loops with separated projected images. The universal validity of this estimate remains open. The proof uses a growing number of Hadamard transport coefficients, a weighted count of repeated geodesic segments and localized metric variations.</p>",
+  "description": "<p>For the sharp frequency count of the Laplacian on a closed negatively curved manifold of dimension d ≥ 2, we prove a prevalent Weyl remainder bound O<sub>g</sub>(u<sup>d−1−δ</sup>) for every real u ≥ 2 in each sufficiently high finite regularity C<sup>k</sup>. The exponent δ = 10<sup>−18</sup>/k is uniform over metrics without prescribed curvature pinching. The proof measures repeated segments by their transverse expansion. For each prescribed H ≥ 1 with log H(u) = o(log u), a prevalent set of smooth metrics satisfies O<sub>g,H</sub>(u<sup>d−1</sup>/H(u)) for all sufficiently large real u.</p><p>For each fixed smooth metric a unit-band wave trace formula holds through polynomial time T = Λ<sup>τ</sup> for small τ &gt; 0 with absolute error O<sub>g</sub>(Λ<sup>−10</sup>), including one frequency derivative. A power saving is equivalent to a one-sided signed estimate for pairs of loops with separated projected images.</p><p>Throughout a compact smooth family of fixed size, exponentially weighted collections of based loops agree in length to any prescribed inverse power of the frequency. This gives a lower bound on sums of moduli of individually averaged fourth moment terms, including moving time windows. At inverse-power resolution the effective rank of the length Jacobian is subpolynomial for bounded smooth directions and O((log Λ)<sup>d</sup>) for uniformly bounded directions on a fixed analytic tube, for polynomial-sized matrices or with the natural weights on the full list of loops. These obstructions leave open cancellation between different classes of loops.</p>",
   "keywords": [
     "Weyl law",
     "spectral remainder",
     "negative sectional curvature",
     "prevalence",
     "wave trace",
-    "Hadamard parametrix"
+    "Hadamard parametrix",
+    "length spectrum",
+    "geodesic flow"
   ]
 }
