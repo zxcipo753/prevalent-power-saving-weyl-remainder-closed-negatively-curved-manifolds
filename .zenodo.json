@@ -2,20 +2,22 @@
   "title": "Prevalent Power Savings in the Weyl Remainder on Closed Negatively Curved Manifolds",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "publication_date": "2026-12-29",
-  "version": "1.1.0",
+  "publication_date": "2026-12-28",
+  "version": "1.2.0",
   "language": "eng",
   "creators": [
     {
       "name": "Peng, Qian",
-      "orcid": "0009-0009-2486-2485"
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
     },
     {
       "name": "Wu, Peiwei",
-      "orcid": "0009-0008-3096-1669"
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
     }
   ],
-  "description": "<p>For the sharp frequency count of the Laplacian on a closed negatively curved manifold of dimension d ≥ 2, we prove a prevalent Weyl remainder bound O<sub>g</sub>(u<sup>d−1−δ</sup>) for every real u ≥ 2 in each sufficiently high finite regularity C<sup>k</sup>. The exponent δ = 10<sup>−18</sup>/k is uniform over metrics without prescribed curvature pinching. The proof measures repeated segments by their transverse expansion. For each prescribed H ≥ 1 with log H(u) = o(log u), a prevalent set of smooth metrics satisfies O<sub>g,H</sub>(u<sup>d−1</sup>/H(u)) for all sufficiently large real u.</p><p>For each fixed smooth metric a unit-band wave trace formula holds through polynomial time T = Λ<sup>τ</sup> for small τ &gt; 0 with absolute error O<sub>g</sub>(Λ<sup>−10</sup>), including one frequency derivative. A power saving is equivalent to a one-sided signed estimate for pairs of loops with separated projected images.</p><p>Throughout a compact smooth family of fixed size, exponentially weighted collections of based loops agree in length to any prescribed inverse power of the frequency. This gives a lower bound on sums of moduli of individually averaged fourth moment terms, including moving time windows. At inverse-power resolution the effective rank of the length Jacobian is subpolynomial for bounded smooth directions and O((log Λ)<sup>d</sup>) for uniformly bounded directions on a fixed analytic tube, for polynomial-sized matrices or with the natural weights on the full list of loops. These obstructions leave open cancellation between different classes of loops.</p>",
+  "description": "<p>For every sufficiently large finite integer k, a prevalent set of negatively curved C<sup>k</sup> metrics on a closed d-manifold, d ≥ 2, satisfies a sharp Weyl remainder bound O<sub>g</sub>(u<sup>d−1−δ</sup>) at every real u ≥ 2 with δ = 10<sup>−8</sup>/k, without a common curvature pinching hypothesis. For each prescribed H ≥ 1 with log H(u) = o(log u), a prevalent set of smooth negatively curved metrics has remainder O<sub>g,H</sub>(u<sup>d−1</sup>/H(u)) for all sufficiently large real u.</p><p>The estimates extend to the sharp two-point spectral projector, uniformly over the manifold after subtraction of the Euclidean ball integral near the diagonal. Fixed spatial derivatives cost the corresponding powers of u, with a derivative-dependent regularity threshold in finite regularity. The same conclusions hold for prevalent logarithmic conformal factors giving negative curvature in each fixed conformal class. The proof controls weighted lists of any fixed size using transverse expansion.</p><p>At a prescribed smooth negatively curved metric a polynomial-time wave formula gives a one-sided signed criterion for a power saving in the sharp count. Groups of loops have lengths that agree to arbitrary inverse-power precision over compact smooth metric families. The resulting lower bounds for termwise averages coexist with cancellation between different groups. A separate analysis bounds the effective rank of the length Jacobian and gives lower bounds from selected unweighted loops in one ring.</p>",
   "keywords": [
     "Weyl law",
     "spectral remainder",
@@ -24,6 +26,9 @@
     "wave trace",
     "Hadamard parametrix",
     "length spectrum",
-    "geodesic flow"
+    "geodesic flow",
+    "spectral projector",
+    "two-point Weyl law",
+    "conformal metrics"
   ]
 }

@@ -214,15 +214,13 @@ def check_budgets():
         "exponent after averaging separated terms",
     )
     require(-F(1, 8) + F(1, 100) < -F(1, 10), "probe jets")
-    require(1 + F(1, 12) - F(4, 3) == -F(1, 4), "Markov exponent")
     min_p = F(1, 2)
-    require(min_p - F(1, 3) - F(1, 16) == F(5, 48) > F(1, 100), "surface margin")
+    require(min_p - F(1, 3) - F(1, 16) == F(5, 48) > F(3, 200), "surface margin")
     require((1 + F(1, 6)) / 4 == F(7, 24) < F(1, 3), "sufficient signed integral")
     # The two implications of the signed criterion, with p = (d-1)/2.
     # Forward: the normalized square costs at most Lambda^(2p-e)
     # for e=min(epsilon,p). Undo normalization and take a square root.
-    # Reverse: write delta=3*tau+gap with gap>0, then compare
-    # Lambda^(-2p) * T^3 * Lambda^(4p-2delta) with Lambda^(2p-delta).
+    # Reverse: Plancherel gives T, hence T^2 after squaring.
     p, e, gap, tau = map(var, ["p", "e", "gap", "tau"])
     normalized = add(scale(2, p), scale(-1, e))
     require(
@@ -230,10 +228,21 @@ def check_budgets():
         == add(scale(2, p), scale(-F(1, 2), e)),
         "signed criterion forward",
     )
-    delta = add(scale(3, tau), gap)
-    estimate = add(scale(-2, p), scale(3, tau), scale(4, p), scale(-2, delta))
-    target = add(scale(2, p), scale(-1, delta))
-    require(add(target, scale(-1, estimate)) == gap, "signed criterion reverse")
+    delta = add(tau, gap)
+    estimate = add(scale(-2, p), scale(2, tau), scale(4, p), scale(-2, delta))
+    require(estimate == add(scale(2, p), scale(-2, gap)), "signed criterion reverse")
+    # P is the net exponent and a_* = 2(P+3).
+    size = var("P")
+    moment = scale(2, add(size, constant(3)))
+    net = add(size, constant(F(1, 12)), scale(F(-2, 3), moment))
+    require(net == add(scale(F(-1, 3), size), constant(F(-47, 12))), "net exponent")
+    # The scaled elliptic operator on the product inserts 2-2v^2/u^2.
+    u, v = var("u"), var("v")
+    require(
+        add(scale(2, u, u), scale(-2, v, v))
+        == scale(2, add(u, scale(-1, v)), add(u, v)),
+        "scaled spectral multiplier",
+    )
     # The number of degree <= m monomials has growth exponent d*m*xi.
     d, m = var("d"), var("m")
     # Clear 4dm in d*m*(tau/(4*d*m)) = tau/4.
@@ -273,36 +282,50 @@ def expansion_and_exponents():
     def test(ok):
         require(ok, "expansion, incidence, and band exponents")
 
-    length = F(1, 1024)  # L/J
-    scale = F(1, 10**12)
+    length = F(1, 256)  # L/J
+    rate = F(1, 10**7)
     test(3 * length + F(1, 8) < F(1, 3))
-    test(27 * length + 3 * scale < F(1, 8))
-    test(F(1, 3) + scale < F(1, 2))
-    test(3000 * scale < length / 288)
-    test(3000 * (2 * 200 + 1) < 10**7)
-    test(88 + 4 * 9 <= 200)
+    test(27 * length + 3 * rate < F(1, 8))
+    test(F(1, 3) + rate < F(1, 2))
+    test(60 * rate < length / 288)
+    # Open exponent interval for the same law.  Neither endpoint is
+    # inferred by checking a limiting ratio.
+    cap = length / (9 * 60 * 288)
+    test(cap == F(1, 39813120) > F(1, 10**8))
+    test(27 * length + 3 * 9 * cap < F(1, 8))
+    test(F(1, 3) + 9 * cap < F(1, 2))
+    test(600 + 60 * (2 * 100) == 12600 < 20000)
+    test(44 + 2 * 9 <= 100)
     test(12 * 3 * 4 == 144)
-    # Test the bound on entries in a matching record.
-    # Two slots: two counts and two durations, then two starting strings
-    # and one per break, with four entries per string and break combined.
-    for n, m in [(0, 0), (1, 0), (0, 1), (200, 201), (10**8, 10**9)]:
-        hits = 3 * (n + 20) + m
-        breaks = 2 * (12 + hits) + hits
-        test(4 + 4 * (breaks + 2) < 2000 * (1 + n + m))
-    for k in (1, 2, 10, 1000, 10**7, 10**21):
-        beta = F(1, 1000 * k)
-        tau = F(1, 10**18 * k)
-        test(tau / beta == F(1, 10**15) < scale)
-        test(2 * k * beta < F(1, 8) - F(1, 10))
+    # Bound the number of entries coefficient by coefficient for arbitrary
+    # list capacity a, and repeat counts n and m, in the matching record.
+    a, n, m = map(var, ["a", "n", "m"])
+    hits = add(scale(3, add(n, scale(10, a))), m)
+    breaks = add(scale(12, a), scale(3, hits))
+    entries = add(scale(2, a), scale(4, add(breaks, a)))
+    test(entries == add(scale(414, a), scale(36, n), scale(12, m)))
+    test(414 <= 500 and 12 <= 36 <= 40)
+    test(500 + 20 <= 600 and 40 + 10 <= 60)
+    for k in (128, 1000, 10**7, 10**21):
+        beta = F(1, 9 * k)
+        tau = F(1, 10**8 * k)
+        test(tau / beta == F(9, 10**8) < rate)
         test(beta < F(1, 128) < F(1, 32))
         test(-1 + 2 * (F(1, 8) + beta) + F(1, 16) < -F(1, 2))
-        test(10**7 * tau < F(1, 12))
-    test(1 + F(1, 12) - F(4, 3) == -F(1, 4))
-    test(F(1, 2) - F(1, 3) - F(1, 16) == F(5, 48) > F(1, 100))
+    # For k >= 16 (d+m0), both jet inequalities have strict slack.
+    test(F(17, 16 * 9) < F(1, 8))
+    test(F(1, 16 * 9) < F(1, 100))
+    test(F(1, 2) - F(1, 3) - F(1, 16) == F(5, 48) > F(3, 200))
     for d in range(2, 129):
         p = F(d - 1, 2)
         s = 2 * ((d + 4) // 4 + 1)
         test(s > F(d, 2) + 2 >= s - 2)
+        b = s // 2 + 1
+        test(4 * b <= d + 12 and 4 * b + F(2, 100) - (d + 30) < -10)
+        D = 2 * s + d + 1
+        net = (2 * d + 2) * (D + 3)
+        half_order = 2 * (net + 3)
+        test(net + F(1, 12) - F(2 * half_order, 3) < -2)
         for horizon in (1, 2, 5, 61, 1000, 10**12):
             q = horizon + 4 * s + 4 * d + 20
             m = q // 2
@@ -506,6 +529,16 @@ def kernel_columns():
         expected += det * triple[0][1] * triple[1][1] * triple[2][1]
         biggest = max(biggest, abs(det))
     test(0 < det3(gram) == expected <= biggest)
+    # A single common set of candidate centers. Test the Cramer ratios
+    # for every replacement in a maximizing triple, then for the three
+    # integrated columns (each measure in this example has mass one).
+    candidates = [column(y) for mu in supports for y, _ in mu]
+    best = max(product(candidates, repeat=3), key=lambda t: abs(det3(t)))
+    volume = abs(det3(best))
+    test(volume >= biggest > 0)
+    for j in range(3):
+        for col in candidates + gram:
+            test(abs(det3(best[:j] + (col,) + best[j+1:])) <= volume)
     for v in product(range(-2, 3), repeat=3):
         if not any(v):
             continue
@@ -521,13 +554,46 @@ def kernel_columns():
             test(integral**2 <= quad * sum(c * c / w for c, w in zip(coeff, weights)))
     # Dimension two gives the largest eta for any fixed b.
     for b in (3, 4, 17, 10000):
-        test(F(2 * b + 1, 8 * b + 8) < F(1, 2))
+        xi = F(1, b + 2)
+        xi_prime = F(1, b + 1)
+        test(0 < xi < xi_prime < F(1, b) and b * xi_prime < 1)
         for k in (1, 100, 10**6):
             for tau in (F(1, 10**15), F(1, 100), F(1, 2), F(10)):
                 eta = min(tau, F(1, k)) / (100 * (b + 3))
                 test((1 + 2 * b) * eta < tau)
                 test((1 + k * b) * eta < F(1, 8))
                 test(F(7, 8) - b * eta > F(3, 4))
+
+
+def chebyshev_tests():
+    """Finite rational checks for the concentrating polynomial, not uniform bounds."""
+    def cheb(t, n):
+        x, y, dx, dy = F(1), t, F(0), F(1)
+        for _ in range(n):
+            x, y, dx, dy = y, 2 * t * y - x, dy, 2 * y + 2 * t * dy - dx
+        return x, dx
+
+    for ell in (1, 2, 3, 8, 15, 32):
+        require(cheb(F(1), ell) == (1, ell**2), "Chebyshev endpoint derivative")
+        for r in (F(1, 2), F(1, 4), F(1, 8)):
+            diameter = F(2)
+
+            def argument(radius):
+                return 1 + 2 * (r**2 - radius**2) / (diameter**2 - r**2)
+
+            norm, _ = cheb(argument(0), ell)
+            w = (diameter + r) / (diameter - r)
+            require(2 * norm == w**ell + w**(-ell), "exact Chebyshev normalization")
+            require(argument(r) == 1 and argument(diameter) == -1, "radial endpoints")
+            for radius in [F(i, 16) for i in range(33)] + [F(1, 4 * ell)]:
+                value, slope = cheb(argument(radius), ell)
+                testval = (value / norm)**2
+                require(0 <= testval <= 1, "normalized square")
+                require(abs(slope) <= ell**2 * norm, "sampled derivative bound")
+                if radius >= r:
+                    require(testval <= 1 / norm**2, "outside test radius")
+                if radius <= F(1, 4 * ell):
+                    require(testval >= F(1, 2), "near test center")
 
 
 def coherent_records():
@@ -561,6 +627,7 @@ def main():
         ("nonlinear recursion and divided differences", scalar_recursion),
         ("weighted stopping and products", weighted_stopping),
         ("Gaussian moments and column selection", kernel_columns),
+        ("Chebyshev radial tests", chebyshev_tests),
         ("symbolic cancellation", check_cancellation),
         ("coherent classes and signed sums", coherent_records),
     ]
