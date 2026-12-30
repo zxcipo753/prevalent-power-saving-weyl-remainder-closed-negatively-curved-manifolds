@@ -2,8 +2,8 @@ cff-version: "1.2.0"
 message: "Please cite the paper identified in preferred-citation when using the results or the companion calculations."
 type: software
 title: "Prevalent Power Savings in the Weyl Remainder on Closed Negatively Curved Manifolds"
-version: "1.2.0"
-date-released: "2026-12-28"
+version: "1.2.1"
+date-released: "2026-12-29"
 repository-code: "https://github.com/zxcipo753/prevalent-power-saving-weyl-remainder-closed-negatively-curved-manifolds"
 authors:
   - family-names: "Peng"

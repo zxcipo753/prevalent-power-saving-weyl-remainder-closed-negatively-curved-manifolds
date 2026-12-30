@@ -1,7 +1,7 @@
 # Prevalent Power Savings in the Weyl Remainder on Closed Negatively Curved Manifolds
 
 **Qian Peng and Peiwei Wu**  
-December 28, 2026 · [Manuscript source](main.tex) · [Companion calculations](verify.py) · [Published editions on Zenodo](https://doi.org/10.5281/zenodo.25726365)
+December 29, 2026 · [Manuscript source](main.tex) · [Companion calculations](verify.py) · [Published editions on Zenodo](https://doi.org/10.5281/zenodo.25726365)
 
 Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au).
 
